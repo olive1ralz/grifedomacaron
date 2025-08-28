@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Macarons - Grife do Macaron</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f9f9f9; }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: black;
+      padding: 10px 20px;
+    }
+
+    /* LOGO + TÍTULO */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-container img {
+      height: 50px;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    .logo-container h1 {
+      color: gold;
+      margin: 0;
+      font-size: 24px;
+    }
+
+    /* MENU NAV */
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: gold;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* BOTÃO MENU */
+    .menu-btn {
+      font-size: 28px;
+      background: none;
+      border: none;
+      color: gold;
+      cursor: pointer;
+      display: none; /* esconder no PC */
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        display: none;
+        width: 100%;
+        background: black;
+      }
+
+      nav a {
+        padding: 10px;
+        border-top: 1px solid #333;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+    }
+
+    section {
+      padding: 20px;
+    }
+
+    /* GALERIA DE PRODUTOS */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 colunas */
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .galeria img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+
+      user-select: none;          /* não selecionável */
+      -webkit-user-drag: none;    /* não arrastável no Chrome/Safari */
+      -moz-user-drag: none;       /* Firefox */
+      -o-user-drag: none;         /* Opera */
+      user-drag: none;
+      pointer-events: none;       /* não clicável */
+      cursor: default;            /* cursor normal */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MENU -->
+  <header>
+    <div class="logo-container">
+      <a href="index.html"><img src="https://media.canva.com/v2/image-resize/format:PNG/height:492/quality:100/uri:ifs%3A%2F%2FM%2Fce4779b6-de25-487a-a111-5b7a0eb0228e/watermark:F/width:508?csig=AAAAAAAAAAAAAAAAAAAAAGdG2T8hePIKHiasdyHHc1Pzm-V57-uCSD-2QbpWy3uF&exp=1756435878&osig=AAAAAAAAAAAAAAAAAAAAABmQMBnD_-xlbqUzot6C3jiTOqwBFFla1PTZ58OzoesL&signer=media-rpc&x-canva-quality=thumbnail_large" alt="Grife do Macaron"></a>
+      <h1>Grife do Macaron</h1>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    <nav id="menu">
+      <a href="index.html">Início</a>
+      <a href="historia.html">História</a>
+      <a href="macarons.html">Macarons</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Macarons</h2>
+    <p>Aqui você descreve os serviços oferecidos pela empresa...</p>
+  </section>
+
+  <!-- GALERIA DE PRODUTOS -->
+  <div class="galeria">
+    <img src="produto1.jpg" alt="Baunilha">
+    <img src="produto2.jpg" alt="Pistache">
+    <img src="produto3.jpg" alt="Avelã">
+    <img src="produto4.jpg" alt="Trufa Branca">
+    <img src="produto5.jpg" alt="Frutas Vermelhas">
+    <img src="produto6.jpg" alt="Meio Amargo">
+    <img src="produto7.jpg" alt="Morango">
+    <img src="produto8.jpg" alt="Maracujá">
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('menu');
+      if(menu.style.display === 'flex') {
+        menu.style.display = 'none';
+      } else {
+        menu.style.display = 'flex';
+        menu.style.flexDirection = 'column';
+      }
+    }
+  </script>
+
+</body>
+</html>
